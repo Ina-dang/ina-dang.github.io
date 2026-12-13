@@ -22,7 +22,7 @@ const projects = [
   {
     name: '온고', team: 2, tag: '웹 · Android', tile: 0,
     areas: ['웹·앱'], status: '운영 중',
-    screens: [['ongo-region.jpg', '지역 선택'], ['ongo-map.jpg', '지도 탐색'], ['ongo-course.jpg', '추천 코스']],
+    screens: [['ongo-home.jpg', '시대별 여행'], ['ongo-map.jpg', '역사관광 지도'], ['ongo-course.jpg', '전주 한옥마을 코스']],
     summary: '시대와 인물을 따라 문화유산 여행 코스를 만드는 서비스',
     story: '관심 있는 시대와 인물, 지역을 고르면 여행 기간과 이동 수단에 맞춰 문화유산과 음식점을 잇는 코스를 추천합니다. 2026 관광데이터 활용 공모전에 출품했습니다.',
     work: [
@@ -36,8 +36,8 @@ const projects = [
   {
     name: '마음잔량', team: 1, tag: '웹', tile: 1,
     areas: ['웹·앱'], status: '운영 중',
-    screens: [['energy-checkin.png', '마음 체크인'], ['energy-graph.png', '에너지 변화'], ['energy-people.png', '인물별 에너지 배분']],
-    note: '예시 데이터로 촬영했습니다. 마음 체크인은 다크 모드 화면입니다.',
+    screens: [['energy-dashboard.png', '나를 채운 시간'], ['energy-calendar.png', '일기 달력'], ['energy-people.png', '함께할 시간']],
+    note: '예시 데이터로 촬영했습니다. 일기 달력은 다크 모드 화면입니다.',
     summary: '하루의 에너지를 기록하고 사람을 만난 뒤의 변화를 돌아보는 일기',
     story: '어떤 만남에서 기운을 얻고 언제 지치는지 궁금했습니다. 마음 체크인으로 하루를 기록하고, 에너지 변화와 함께 시간을 보낸 사람들을 돌아볼 수 있도록 만들었습니다.',
     work: [
@@ -76,8 +76,7 @@ const projects = [
     ],
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Neon', 'Vercel', 'Cloudflare Workers', 'Turborepo', 'First-Party Analytics', 'GA4', 'Figma'],
     links: {'서비스 보기':'https://www.rnwlfkwl.com'},
-    screens: [['community-mobile.png', '내 댓글 관리'], ['community-desktop.png', '목록 표시 설정', 'wide']],
-    note: '예시 댓글을 사용한 모바일과 PC 화면입니다.'
+    screens: [['community-categories.png', '카테고리 목록'], ['community-posts.png', 'IT/개발 게시글 목록'], ['community-notice.png', '공지 본문']]
   },
   {
     name: '깡총', tag: '모의투자', tile: 7, areas: ['웹·앱'], status: '개발 중',
@@ -103,7 +102,7 @@ const projects = [
       '산책로는 입구가 확인되는 장소를 구분하고, 지도에서 확인할 수 있는 자료의 범위를 안내합니다.'
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'Kakao Maps', 'Supabase', 'Zod', 'Vitest', 'Playwright'],
-    screens: [['place-explore.jpg', '주변 공원 탐색', 'wide'], ['place-compare.png', '관심 위치 비교', 'wide']],
+    screens: [['place-explore.jpg', '주변 공원 탐색', 'wide'], ['place-compare.jpg', '관심 위치 비교', 'wide']],
     note: '대전의 둔산동과 유성온천역 근처를 예시로 선택해 주변 시설까지의 직선거리를 비교했습니다.'
   },
   {
@@ -116,7 +115,7 @@ const projects = [
       '근로자가 한 번에 한 단계를 확인하고 도중에 도움을 요청할 수 있도록 했습니다.'
     ],
     tech: ['React', 'TypeScript', 'Vite', 'FastAPI', 'Python'],
-    screens: [['step-phone.png', '오늘 할 작업'], ['step-manager.png', '관리자 대시보드', 'wide']],
+    screens: [['step-phone.png', '단계별 작업 안내'], ['step-manager.png', '작업 단계 편집', 'wide']],
     note: '택배 상자 포장을 예시로 구성한 시연 화면입니다.'
   },
   {
@@ -141,7 +140,7 @@ const projects = [
       '연속 사용 시간과 하루 누적 시간을 기준으로 알림을 보내고 반복 알림 간격을 관리합니다.'
     ],
     tech: ['Tauri', 'Rust', 'React', 'TypeScript'],
-    screens: [['time-summary.png', '활동 요약과 분류 규칙', 'wide']],
+    screens: [['time-summary.png', '오늘 요약', 'wide'], ['time-timeline.png', '활동 타임라인', 'wide']],
     note: '실제 사용 이력 대신 예시 데이터를 넣어 촬영한 화면입니다.'
   },
   {
@@ -157,7 +156,7 @@ const projects = [
     ],
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Hono', 'PostgreSQL', 'Neon', 'Cloudflare Workers', 'Vercel', 'Turborepo'],
     links: {'토스 앱에서 보기':'https://minion.toss.im/rqZSJGDa'},
-    note: '댕냥쟈는 모바일 토스 앱에서 이용할 수 있습니다. PC에서는 토스 홈페이지가 열립니다.'
+    note: '예시 계정과 게시물로 촬영했습니다. 댕냥쟈는 모바일 토스 앱에서 이용할 수 있습니다. PC에서는 토스 홈페이지가 열립니다.'
   },
   {
     name: '나답서', team: 1, tag: 'AI · 웹', tile: 4,
