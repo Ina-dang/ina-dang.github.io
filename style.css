@@ -236,7 +236,7 @@ li::marker{color:var(--purple)}
 .screen-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px}
 .screen-heading h3{margin:0}
 .screen-heading span{color:var(--muted);font-size:13px}
-.screens p{font-size:14px;color:var(--muted);margin-top:12px}
+.screens p,.detail-body .link-note{font-size:14px;color:var(--muted);margin-top:12px}
 .thumbnails{display:flex;justify-content:center;align-items:start;gap:clamp(8px,2vw,16px)}
 .thumbnails button{flex:1;min-width:0;max-width:182px;font-size:14px;font-weight:650;cursor:zoom-in}
 .thumbnails img{

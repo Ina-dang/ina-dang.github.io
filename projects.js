@@ -36,6 +36,8 @@ const projects = [
   {
     name: '마음잔량', team: 1, tag: '웹', tile: 1,
     areas: ['웹·앱'], status: '운영 중',
+    links: {'데모 체험하기':'http://140.245.77.241:8080/demo'},
+    linkNote: '회원가입 없이 예시 데이터로 체험할 수 있습니다. 데모는 HTTP로 연결되므로 개인 정보나 실제 일기는 입력하지 마세요.',
     screens: [['energy-dashboard.png', '나를 채운 시간'], ['energy-calendar.png', '일기 달력'], ['energy-people.png', '함께할 시간']],
     note: '예시 데이터로 촬영했습니다. 일기 달력은 다크 모드 화면입니다.',
     summary: '하루의 에너지를 기록하고 사람을 만난 뒤의 변화를 돌아보는 일기',
@@ -99,9 +101,9 @@ const projects = [
       '지도를 옮겨도 선택한 조건을 유지하고, 시설이 밀집한 곳은 확대 수준에 따라 묶어서 표시했습니다.',
       '로그인 없이 관심 동네와 집 후보를 기기에 저장하고, 시설별 직선거리와 도보 시간을 비교할 수 있게 했습니다.',
       '지도에서는 직선거리로 도보 시간을 추정하고, 비교표에서는 카카오맵의 최단 도보 경로를 기준으로 시간을 표시했습니다.',
-      '전국 공공데이터와 카카오맵 장소 검색을 연결하고, 대전·세종 일부 지역의 산책로는 진입로가 확인된 곳만 거리 계산에 포함했습니다.'
+      '카카오맵에 전국 공공데이터와 장소 검색 결과를 표시했습니다. 대전·세종 일부 지역의 산책로는 OpenStreetMap 기여자 자료를 활용해 진입로가 확인된 곳만 거리 계산에 포함했습니다.'
     ],
-    tech: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'Kakao Maps', 'OpenStreetMap', 'Supabase', 'Zod', 'Vitest', 'Playwright', 'Vercel'],
+    tech: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'Kakao Maps SDK', 'Supabase', 'Zod', 'Vitest', 'Playwright', 'Vercel'],
     links: {'서비스 보기':'https://find-my-place-six.vercel.app/'},
     screens: [['place-explore.jpg', '주변 시설과 도보 시간', 'wide'], ['place-compare.jpg', '관심 위치 비교', 'wide']],
     note: '대전 봉명동에서 주변 시설을 찾고, 비교표에서는 둔산동과 유성온천역 근처 두 지점에서 각 시설까지의 직선거리를 비교했습니다.'
@@ -350,6 +352,7 @@ function showProject(project, direction = 0) {
       ${project.planned ? `<h3>다음 단계</h3><ul>${project.planned.map(item => `<li>${item}</li>`).join('')}</ul>` : ''}
       <div class="links">${Object.entries(project.links || {}).map(([title, url]) =>
         `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}${icon('external')}</a>`).join('')}</div>
+      ${project.linkNote ? `<p class="link-note">${project.linkNote}</p>` : ''}
       ${gallery(project)}
     </div>`;
   detail.querySelectorAll('.thumbnails button').forEach((button, i) => {
