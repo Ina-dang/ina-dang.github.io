@@ -226,7 +226,12 @@ li{margin-bottom:7px}
 li::marker{color:var(--purple)}
 .stack,.links{gap:8px;flex-wrap:wrap}
 .stack{margin-top:24px}
-.detail-body h3 + .stack{margin-top:0}
+.project-tech{margin:12px 0 0}
+.project-tech > div + div,.course-tech dd + dt{margin-top:14px}
+.project-tech dt,.course-tech dt{color:var(--muted);font-size:14px;font-weight:650}
+.project-tech .stack,.course-tech .stack{margin:5px 0 0;gap:6px}
+.course-tech{margin:0 0 22px}
+.course details:has(.course-tech) p{padding-bottom:12px}
 .stack span{color:#513984;font-size:14px;font-weight:620;padding:3px 9px;background:#ece4ff;border-radius:5px}
 .links:not(:empty){margin-top:26px}
 .links a{padding:8px 15px;gap:8px;font-size:15px}

@@ -9,8 +9,10 @@ const projects = [
       'OpenCV로 웹캠 영상을 읽고 좌우를 뒤집어 거울처럼 보여주는 테스트 코드를 작성했습니다.',
       'MediaPipe Pose Landmarker로 추적한 관절 위치를 화면의 픽셀 좌표로 변환해 영상 위에 초록색 점으로 표시했습니다.'
     ],
-    techTitle: '사용 기술',
-    tech: ['Python', 'OpenCV', 'MediaPipe Pose Landmarker', '웹캠'],
+    tech: {
+      '자세 인식': ['Python', 'OpenCV', 'MediaPipe Pose Landmarker', 'Pose Landmarker Lite'],
+      '입력 장치': ['웹캠']
+    },
     planned: [
       '앉기, 일어서기, 기지개 켜기를 구분하고 잠깐 고개를 돌려도 앉아 있던 시간이 초기화되지 않도록 할 계획입니다.',
       '얼굴을 따라 눈동자가 움직이고, 가까이 다가가면 놀라고, 자리를 비우면 잠드는 반응을 추가할 예정입니다.',
@@ -30,7 +32,14 @@ const projects = [
       '카카오 로그인과 이메일·문자 인증을 연동하고, 코스를 저장하고 수정해 동행자에게 공유하는 기능을 만들었습니다.',
       'Capacitor로 Android 앱을 구성해 Google Play에 출시했습니다. 앱에서도 로그인 상태를 유지하고 공유 링크를 열 수 있도록 설정했습니다.'
     ],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Hono', 'Cloudflare Workers', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'Zod', 'Capacitor', 'Vercel', 'Figma'],
+    tech: {
+      '웹·앱': ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Capacitor', 'Android'],
+      'API·데이터': ['Hono', 'OpenAPI', 'Swagger UI', 'Zod', 'Drizzle ORM', 'PostgreSQL', 'Neon'],
+      '지도·여행': ['Kakao Maps SDK', '카카오모빌리티 API', '한국관광공사 TourAPI'],
+      '인증·알림': ['카카오 로그인', 'Google OAuth', 'JWT', 'OCTOMO MO', 'worker-mailer', 'Resend', 'Capacitor Push Notifications'],
+      '배포·분석': ['Vercel', 'Cloudflare Workers', 'GA4'],
+      '디자인·테스트': ['Figma', 'Vitest', 'Testing Library', 'Playwright']
+    },
     links: {'웹에서 보기':'https://ongokr.vercel.app', 'Google Play':'https://play.google.com/store/apps/details?id=com.ongokr.app'}
   },
   {
@@ -49,7 +58,14 @@ const projects = [
       '모바일과 PC에 맞춰 배치를 조정하고, 다크 모드를 지원하도록 색상과 대비를 다듬었습니다.',
       '프론트엔드와 백엔드, 데이터베이스를 컨테이너로 구성하고 GitHub Actions로 배포를 자동화했습니다.'
     ],
-    tech: ['React', 'TypeScript', 'TanStack Router', 'TanStack Query', 'Recharts', 'Tailwind CSS', 'shadcn/ui', 'NestJS', 'Docker', 'GitHub Actions', 'Oracle Cloud']
+    tech: {
+      '화면': ['React', 'TypeScript', 'Vite', 'TanStack Router', 'Tailwind CSS', 'shadcn/ui', 'Radix UI', 'Lucide', 'Recharts', 'i18next'],
+      '상태·통신': ['Zustand', 'TanStack Query', 'Axios'],
+      '서버·인증': ['Node.js', 'NestJS', 'Express', 'Passport', 'JWT', 'bcrypt'],
+      '데이터': ['Prisma', 'PostgreSQL'],
+      '배포·모니터링': ['Docker', 'Docker Compose', 'Nginx', 'GitHub Actions', 'GHCR', 'Oracle Cloud', 'Sentry'],
+      '개발·테스트': ['pnpm', 'MSW', 'Vitest', 'Testing Library', 'Jest', 'Supertest', 'Playwright']
+    }
   },
   {
     name: '겹눈', team: 4, tag: 'AI · 웹', tile: 2,
@@ -63,7 +79,14 @@ const projects = [
       'Ollama에서 문장을 생성하는 모델과 문서 간 유사도를 계산하는 임베딩 모델을 각각 연동했습니다.',
       '보고서 생성과 PDF·Markdown·JSON 내려받기를 구현하고 Azure VM에 배포했습니다.'
     ],
-    tech: ['Python', 'FastAPI', 'Pydantic', 'HTML', 'CSS', 'JavaScript', 'Ollama', 'Gemma', 'BGE-M3', 'Tavily', 'Azure VM', 'Caddy'],
+    tech: {
+      '화면': ['HTML', 'CSS', 'JavaScript'],
+      '서버·저장소': ['Python', 'FastAPI', 'Uvicorn', 'Pydantic', 'HTTPX', 'SQLite'],
+      '검색·분석': ['Tavily', 'langdetect', 'Ollama', 'Gemma', 'BGE-M3'],
+      '보고서·테스트': ['ReportLab', 'pytest'],
+      '서버 배포': ['Azure VM', 'systemd', 'Caddy'],
+      '별도 빌드 구성': ['Docker', 'Vercel']
+    },
     links: {'시연 화면':'https://github.com/Ina-dang/d4d/blob/main/docs/captures/README.md', 'GitHub':'https://github.com/Ina-dang/d4d'}
   },
   {
@@ -76,7 +99,12 @@ const projects = [
       '세션 기반 인증과 권한 관리를 구현하고 신고부터 제재까지의 처리 절차를 설계했습니다.',
       '사용자 행동을 이벤트로 수집하고 전환 과정을 확인할 수 있는 관리자 대시보드를 만들었습니다.'
     ],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Neon', 'Vercel', 'Cloudflare Workers', 'Turborepo', 'First-Party Analytics', 'GA4', 'Figma'],
+    tech: {
+      '화면·에디터': ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Tiptap', 'Highlight.js', 'Figma'],
+      '데이터·파일': ['Prisma', 'PostgreSQL', 'Neon', 'Vercel Blob', 'heic-to'],
+      '운영·분석': ['Vercel', 'GitHub Actions', 'Nodemailer', 'First-Party Analytics', 'GA4'],
+      '개발·테스트': ['pnpm workspaces', 'Turborepo', 'Vitest', 'Playwright']
+    },
     links: {'서비스 보기':'https://www.rnwlfkwl.com'},
     screens: [['community-categories.png', '카테고리 목록'], ['community-posts.png', 'IT/개발 게시글 목록'], ['community-notice.png', '공지 본문']]
   },
@@ -89,7 +117,12 @@ const projects = [
       '보유 종목별로 거래 내역과 매수·매도 이유를 함께 확인할 수 있습니다.',
       '시세를 받을 수 없으면 주문을 멈추고 기존 계좌와 기록은 계속 조회할 수 있게 했습니다.'
     ],
-    tech: ['React', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'PostgreSQL'],
+    tech: {
+      '화면': ['React', 'TypeScript', 'JavaScript', 'Vite', 'CSS'],
+      '서버·시세': ['Python', 'FastAPI', 'Uvicorn', 'Pydantic', 'HTTPX', '한국투자증권 Open API'],
+      '데이터': ['SQLAlchemy', 'Alembic', 'psycopg', 'PostgreSQL', 'Neon', 'SQLite (로컬)'],
+      '배포·테스트': ['Docker', 'Docker Compose', 'Caddy', 'GitHub Actions', 'Vitest', 'Testing Library', 'pytest']
+    },
     screens: [['kk-start.png', '시작 화면'], ['kk-intro.png', '시장 둘러보기'], ['kk-home.png', '모의계좌']],
     note: '앱의 둘러보기 모드에서 촬영한 예시 시세와 모의계좌입니다.'
   },
@@ -103,7 +136,12 @@ const projects = [
       '지도에서는 직선거리로 도보 시간을 추정하고, 비교표에서는 카카오맵의 최단 도보 경로를 기준으로 시간을 표시했습니다.',
       '카카오맵에 전국 공공데이터와 장소 검색 결과를 표시했습니다. 대전·세종 일부 지역의 산책로는 OpenStreetMap 기여자 자료를 활용해 진입로가 확인된 곳만 거리 계산에 포함했습니다.'
     ],
-    tech: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'Kakao Maps SDK', 'Supabase', 'Zod', 'Vitest', 'Playwright', 'Vercel'],
+    tech: {
+      '화면': ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'CSS Modules', 'Lucide'],
+      '지도·경로': ['Kakao Maps SDK', '카카오 로컬 API', '카카오모빌리티 API'],
+      '인증·저장': ['Supabase Auth', '카카오 로그인', 'PostgreSQL', 'localStorage', 'Zod'],
+      '배포·테스트': ['Vercel', 'Vitest', 'Playwright']
+    },
     links: {'서비스 보기':'https://find-my-place-six.vercel.app/'},
     screens: [['place-explore.jpg', '주변 시설과 도보 시간', 'wide'], ['place-compare.jpg', '관심 위치 비교', 'wide']],
     note: '대전 봉명동에서 주변 시설을 찾고, 비교표에서는 둔산동과 유성온천역 근처 두 지점에서 각 시설까지의 직선거리를 비교했습니다.'
@@ -117,7 +155,13 @@ const projects = [
       '관리자가 단계별 설명과 영상 구간을 검토하고 수정하는 작업카드 작성 화면을 구성했습니다.',
       '근로자가 한 번에 한 단계를 확인하고 도중에 도움을 요청할 수 있도록 했습니다.'
     ],
-    tech: ['React', 'TypeScript', 'Vite', 'FastAPI', 'Python'],
+    tech: {
+      '웹·인증': ['Next.js', 'React', 'TypeScript', 'Zod', 'Argon2', 'jsQR', 'QRCode', 'Web Push', 'Sharp'],
+      '데이터·작업 큐': ['Prisma', 'PostgreSQL', 'Valkey', 'psycopg'],
+      '영상·음성 처리': ['Python', 'faster-whisper', 'FFmpeg', 'OpenCV', 'NumPy'],
+      '개발·테스트': ['pnpm workspaces', 'uv', 'Docker Compose', 'Vitest', 'Testing Library', 'Playwright', 'pytest'],
+      '이전 API·회귀 테스트': ['FastAPI', 'SQLAlchemy', 'Alembic']
+    },
     screens: [['step-phone.png', '단계별 작업 안내'], ['step-manager.png', '작업 단계 편집', 'wide']],
     note: '택배 상자 포장을 예시로 구성한 시연 화면입니다.'
   },
@@ -126,11 +170,15 @@ const projects = [
     summary: '개인 PC에서 구지라지에 IT 뉴스를 자동으로 게시하고 필요한 소식은 텔레그램으로 보내는 워크플로',
     story: '개인 PC에서 Docker로 n8n 커뮤니티 에디션을 직접 운영하고 있습니다. 아침마다 날씨에 맞는 옷차림을 텔레그램으로 받아보는 자동화로 시작해, 지금은 Gmail과 Slack으로 받은 IT 뉴스를 구지라지에 게시하는 데도 사용합니다.',
     work: [
-      'Docker에서 n8n과 Playwright를 실행해 메시지에서 기사 정보와 원문 링크를 추출했습니다.',
+      'Docker에서 n8n과 Node.js 게시 서버를 운영합니다. Gmail과 Slack으로 받은 뉴스에서 기사 정보와 원문 링크를 추출하고 Playwright로 게시합니다.',
       '로그인 세션을 관리하고 같은 기사가 두 번 게시되지 않도록 확인한 뒤 IT 카테고리에 등록했습니다.',
       'GitHub의 새 PR과 학교 공지, 날씨와 주식 뉴스는 Telegram으로 받아볼 수 있게 했습니다.'
     ],
-    tech: ['n8n Community Edition', 'Docker', 'JavaScript', 'Playwright', 'Gmail', 'Slack', 'Telegram'],
+    tech: {
+      '워크플로': ['n8n Community Edition', 'Docker', 'JavaScript', 'Webhook', 'RSS', 'XML'],
+      '게시·요약': ['Node.js', 'Playwright', 'Google Gemini'],
+      '수집·알림': ['Gmail', 'Slack', 'Telegram']
+    },
     links: {'블로그 글 보기':'https://h-owo-ld.tistory.com/387'}
   },
   {
@@ -142,7 +190,11 @@ const projects = [
       '앱과 사이트별 분류 규칙을 편집하고 오늘의 활동 요약과 사용 시간이 긴 항목을 확인합니다.',
       '연속 사용 시간과 하루 누적 시간을 기준으로 알림을 보내고 반복 알림 간격을 관리합니다.'
     ],
-    tech: ['Tauri', 'Rust', 'React', 'TypeScript'],
+    tech: {
+      '화면': ['React', 'TypeScript', 'Vite'],
+      '데스크톱·저장': ['Tauri 2', 'Rust', 'Windows API', 'WinRT 알림', 'SQLite', 'rusqlite', 'Serde', 'Chrono'],
+      '테스트': ['Vitest', 'Testing Library']
+    },
     screens: [['time-summary.png', '오늘 요약', 'wide'], ['time-timeline.png', '활동 타임라인', 'wide']],
     note: '실제 사용 이력 대신 예시 데이터를 넣어 촬영한 화면입니다.'
   },
@@ -155,9 +207,14 @@ const projects = [
     work: [
       '사진을 올리고 게시글을 관리하는 기능과 감정 리액션을 주고받는 피드를 구현했습니다.',
       '사용자 인증과 관리자 화면을 개발했습니다. 앱과 관리자 화면에 각각 클라이언트 렌더링과 서버 렌더링을 적용했습니다.',
-      '프론트엔드와 백엔드를 Turborepo로 함께 관리했습니다.'
+      '앱과 관리자 웹, API를 pnpm 워크스페이스로 관리하고 데이터베이스와 공통 타입을 패키지로 분리했습니다.'
     ],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Hono', 'PostgreSQL', 'Neon', 'Cloudflare Workers', 'Vercel', 'Turborepo'],
+    tech: {
+      '웹·앱': ['앱인토스 SDK', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand', 'React Hook Form', 'Zod'],
+      '서버·인증': ['Hono', 'Cloudflare Workers', 'jose', 'bcryptjs'],
+      '데이터·미디어': ['Prisma', 'PostgreSQL', 'Neon', 'Cloudflare R2', 'AWS SDK for JavaScript (S3 호환 API)'],
+      '개발·배포': ['pnpm workspaces', 'Vitest', '앱인토스 CLI', 'Vercel (관리자 웹)']
+    },
     links: {'토스 앱에서 보기':'https://minion.toss.im/rqZSJGDa'},
     note: '예시 계정과 게시물로 촬영했습니다. 댕냥쟈는 모바일 토스 앱에서 이용할 수 있습니다. PC에서는 토스 홈페이지가 열립니다.'
   },
@@ -176,7 +233,11 @@ const projects = [
       '타로 78장의 그림과 정·역방향에 따라 풀이를 달리했습니다. 세 장을 뽑으면 과거와 현재, 앞으로의 흐름을 하나의 이야기로 연결했습니다.',
       '사주·타로·포춘쿠키 결과는 개인정보를 뺀 요약과 링크로 카카오톡이나 X에 공유할 수 있게 했습니다.'
     ],
-    tech: ['React', 'TypeScript', 'React Router', 'Vite', 'SCSS', 'Axios', 'Node.js', 'lunar-typescript', 'astronomy-engine', '@js-temporal/polyfill', 'korean-lunar-calendar', 'OpenAI API', 'Vitest', 'Vercel'],
+    tech: {
+      '화면': ['React', 'TypeScript', 'React Router', 'Vite', 'SCSS', 'Axios', 'SVG'],
+      '명식·천체 계산': ['lunar-typescript', 'korean-lunar-calendar', 'astronomy-engine', '@js-temporal/polyfill'],
+      '서버·테스트': ['Node.js', 'Vercel Functions', 'OpenAI API', 'Vitest', 'Testing Library']
+    },
     links: {'서비스 보기':'https://chat-astrology.vercel.app', 'GitHub':'https://github.com/Ina-dang/chat-astrology'}
   },
   {
@@ -186,7 +247,10 @@ const projects = [
     summary: '오프닝을 건너뛰고 다음 회차를 재생하는 크롬 확장 프로그램',
     story: '웨이브, 티빙, 넷플릭스에서 오프닝을 건너뛰고 다음 회차를 자동으로 재생하도록 설정할 수 있습니다.',
     work: ['동영상 플레이어에 버튼이 나타나는 시점을 감지하고, 서비스별로 자동 재생을 켜고 끌 수 있게 했습니다.', '엔딩 장면을 놓치지 않도록 회차 번호와 남은 재생 시간을 확인해 자동 전환 여부를 결정했습니다.'],
-    tech: ['JavaScript', 'Chrome Extensions'],
+    tech: {
+      '확장 프로그램': ['Chrome Extensions (Manifest V3)', 'JavaScript', 'HTML', 'CSS'],
+      '재생 감지·설정': ['MutationObserver', 'Chrome Storage API']
+    },
     links: {'Chrome 웹 스토어':'https://chromewebstore.google.com/detail/ott-jump/bfinfconkbehonefppgjgimmeichocig?hl=ko', 'GitHub':'https://github.com/Ina-dang/javascript/tree/master/ott-jump'}
   },
   {
@@ -208,7 +272,12 @@ const projects = [
       'PowerShell로 로컬 서버를 실행하고 C#과 WebView2로 사무실을 별도 Windows 창에 띄우는 실행기를 만들었습니다.',
       '서버 접속을 로컬로 제한하고 WebSocket 연결 시 요청 출처와 인증 토큰을 확인하도록 변경했습니다.'
     ],
-    tech: ['TypeScript', 'React', 'Node.js', 'Fastify', 'WebSocket', 'SQLite', 'C#', 'WinForms', 'WebView2', 'PowerShell'],
+    tech: {
+      '화면': ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Canvas API'],
+      '로컬 서버': ['Node.js', 'Fastify', 'WebSocket', 'SQLite'],
+      'Windows 실행기': ['C#', 'WinForms', 'WebView2', 'PowerShell'],
+      '테스트': ['Vitest', 'Playwright']
+    },
     screens: [['pixel-office.png', '픽셀 사무실', 'wide'], ['pixel-task.png', '프로젝트와 대화 정보', 'wide']]
   },
   {
@@ -221,7 +290,10 @@ const projects = [
       '30분 동안 무게 변화가 기준치보다 작으면 부저가 짧게 두 번씩 반복해서 울립니다. 컵을 들면 소리가 멈춥니다.',
       '컵을 다시 놓았을 때 무게가 비슷하면 기존 타이머를 유지합니다. 물을 마시거나 리필해 무게가 기준치 이상 달라지면 30분을 새로 셉니다.'
     ],
-    tech: ['Arduino UNO', 'C++', 'Arduino IDE', 'HX711', '로드셀', '부저'],
+    tech: {
+      '제어 프로그램': ['C++', 'Arduino IDE', 'HX711 라이브러리'],
+      '하드웨어': ['Arduino UNO', 'HX711', '로드셀', '부저']
+    },
     links: {'블로그 글 보기':'https://h-owo-ld.tistory.com/384', 'GitHub':'https://github.com/Ina-dang/Arduino', '코드 보기':'https://github.com/Ina-dang/Arduino/blob/main/Hydration_Coster/Hydration_Coster.ino'}
   },
   {
@@ -234,7 +306,9 @@ const projects = [
       '사진을 HSV 색 공간으로 변환하고 열매 안에서 붉은색 범위에 속하는 픽셀의 비율을 계산합니다.',
       '착색 상태를 세 단계로 나눌 수 있는지 살펴보는 실험으로, 수확 시기를 판정하는 기능은 포함하지 않습니다.'
     ],
-    tech: ['Python', 'OpenCV', 'NumPy'],
+    tech: {
+      '이미지 분석': ['Python', 'OpenCV', 'NumPy']
+    },
     links: {'프로젝트 소개':'https://github.com/Ina-dang/nonggeul'},
     galleryTitle: '분석 예시',
     screens: [['tomato.png', '입력 사진', 'square'], ['tomato-mask.png', '열매 영역', 'square']]
@@ -329,6 +403,16 @@ function gallery(project) {
   </section>`;
 }
 
+function techStack(groups) {
+  return `<h3>사용 기술</h3>
+    <dl class="project-tech">${Object.entries(groups).map(([label, items]) => `
+      <div>
+        <dt>${label}</dt>
+        <dd class="stack">${items.map(item => `<span>${item}</span>`).join('')}</dd>
+      </div>`).join('')}
+    </dl>`;
+}
+
 function showProject(project, direction = 0) {
   const restoreFocus = detail.contains(document.activeElement);
   currentProject = project;
@@ -347,8 +431,7 @@ function showProject(project, direction = 0) {
             <p>${source.description}</p></dd>`).join('')}</dl>` : ''}
       <h3>${project.workTitle || (project.team ? '담당한 일' : '주요 기능')}</h3>
       <ul>${project.work.map(item => `<li>${item}</li>`).join('')}</ul>
-      ${project.techTitle ? `<h3>${project.techTitle}</h3>` : ''}
-      <div class="stack">${project.tech.map(item => `<span>${item}</span>`).join('')}</div>
+      ${techStack(project.tech)}
       ${project.planned ? `<h3>다음 단계</h3><ul>${project.planned.map(item => `<li>${item}</li>`).join('')}</ul>` : ''}
       <div class="links">${Object.entries(project.links || {}).map(([title, url]) =>
         `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}${icon('external')}</a>`).join('')}</div>
