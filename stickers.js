@@ -1,0 +1,416 @@
+// Each character represents one pixel. Repeated colors become one SVG path.
+const palette = {
+  k:'#302439', w:'#fffcf1', s:'#b7acc9', n:'#43426c', b:'#6590ec', l:'#9bceff',
+  p:'#ff9cae', r:'#f25169', d:'#c22e54', o:'#f79a4c', y:'#ffdc62', t:'#fff3a0',
+  m:'#67dba8', g:'#26857c', v:'#986be1', h:'#d2baff', a:'#906247'
+};
+const stickers = [
+  ['#bde6fb', `
+........k..........k
+.......kkkkkkkkkkkkkk
+.......knnnnnnnnnnnnk
+......kbbnbbnbbnbbnbbk
+...kkknnbnnbnnbnnbnnbnkkk
+..knnnnnnnnnnnnnnnnnnnnnnk
+...kkkkkkkkkkkkkkkkkkkkkk
+.....kgmgmkyyyyyykgmgmk
+.....krrrrkkkkkkkkrrrrk
+....knbnbbnbbnbbnbbnbbnk
+.kkknbnbbnbbnbbnbbnbbnbnnkkk
+knnnnnnnnnnnnnnnnnnnnnnnnnnnk
+.kkkkkkkkkkkkkkkkkkkkkkkkkkk
+...kgmmgymgmmgymgmmgymgmmgk
+....kkkkkkkkkkkkkkkkkkkkkk
+....krdkwkwkrdkkdrkwkwkdrk
+....krdkmkmkrdkkdrkmkmkdrk
+....krdkkkkkrdkkdrkkkkkdrk
+....krdkrdrkrykkyrkrrdkdrk
+....krdkrdrkrdkkdrkrrdkdrk
+..kkkkkkkkkkkkkkkkkkkkkkkkkk
+..kwwwwwwwksssssskwwwwwwwwwk
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkk
+`],
+  ['#ffd6df', `
+.........kkk.....kkk
+........kpppkk.kkpppk
+.......kpwwrrrkrprrrrk
+.......kwprrrrrrrrrrdk
+.......kprrrrrrrrrrdk
+........krrrrrrrrrdk
+.........krrrrrrrdk
+..........krrrrrdk
+...........krrrdk
+............krdk
+.............kk
+..kkkkkkkkkkkkkkkkkkkkkkkk
+.kwwwwwwwwwwwwwwwwwwwwwwwsk
+kwwsssssssssssssssssssssswsk
+kwskkkkkkkkkkkkkkkkkkkkkswskkk
+kwskmmmmmwmmmmmwmmmmmnwkswskwk
+kwskmmmmmwmmmmmwmmmmmnwkswskwk
+kwskmmmmmwmmmmmwmmmmmnwkswskwk
+kwskgggggwgggggwgggggnwkswskwk
+kwskkkkkkkkkkkkkkkkkkkkkswskkk
+kwwwwwwwwwwwwwwwwwwwwwwwwssk
+.ksssssssssssssssssssssssssk
+..kkkkkkkkkkkkkkkkkkkkkkkk
+`],
+  ['#d8cdfd', `
+......kkkkkkkkkkkkkkkk
+.....kwwwwwwwwwwwwwwwsk
+....kwwwwwwwwwwwwwwwwsk
+....kwbbbbbbwwwwwwwkwsk
+....kwwwwwwwwwwwwwwwssk
+....kwwkkkkkkwwwwwwwwsk
+....kwwwwwwwwkkkkkkwwsk
+....kwwnnnwwkllwwllkkwk
+....kwwwwwkkllwwllllbkk
+....kwwnnkllwwlllllllbk
+....kwwwwklwwllkkklllbk
+....kwwnnklwllkyyykllbk
+....kwwwwklllkynnyykllk
+....kwwnnklllkynnyykllk
+....kwwwwkblllkyyykllbk
+....kwwwwkkblllkkkllbkk
+....kssssskkbbllllbbknk
+.....kkkkkkkkkkkkkkkkvnk
+....................khvnk
+.....................khvnk
+......................khvnk
+.......................knk
+........................k
+`],
+  ['#caefdb', `
+..kk.......kk
+.kwwk.....kwwk.....kkkkkkk
+.kwppk...kppwk...kkyyyyyyykk
+.kwpppkkkpppwk..kooyyyyyyyook
+.kwwwwwwwwwwwkkkaoyyyyyyyyyoak
+kwwwwwwwwwwwwkaaooyyyyyyyyyoaak
+kwwwkkwwwkkwwkaaooyyyyyyyyyoaak
+kwwwkkwwwkkwwkaaooyykyyykyyoaak
+kwppwwwpwwwppkaaaoyykyyykyyoaak
+kwwwwwkwkwwwwkkaaoywwkkkwwyoakk
+.kwwwwwwwwwwwk.kkkywwwkwwwykk
+..ksssssssssk....koywwwwwyok
+...kkkkkkkkk......kkkrrrkkk
+..kwwkwwkwwk......kyykkyyyk
+..kwwkwwkwwk......kyykykyyk
+...kkkkkkkk........kkkkkkk
+`],
+  ['#ffedc1', `
+...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+..kmmmmmmmkbbbbbbbkrrrrrrrkhhhhhhhk
+..kmggggggkbnnnnnnkrddddddkhvvvvvvk
+..kgttttttknyyyyyykdttttttkvttttttk
+..kmggggggkbnnnnnnkrddddddkhvvvvvvk
+..kgggygggknnynynnkdydydydkvtyvytyk
+..kgggygggknnynynnkdydydydkvvyyyvvk
+..kmggggggkbnnnnnnkrddddddkhvvvvvvk
+..kgggygggknnnyyynkdddyyddkvvvyvvvk
+..kggywyggknnynnnnkddyttydkvvytyvvk
+..kgywwwygknynnntnkdyttttykvytwtyvk
+..kggywyggknnynnnnkddyddydkvvytyvvk
+..kgggygggknnnyyynkdddyyddkvvvyvvvk
+..kmggggggkbnnnnnnkrddddddkhvvvvvvk
+..kmggggggkbnnnnnnkrddddddkhvvvvvvk
+..kgyyyyyyknyyyyyykdyyyyyykvyyyyyyk
+..kmggggggkbnnnnnnkrddddddkhvvvvvvk
+..kgggtgggknnntnnnkdddtdddkvvvtvvvk
+..kgggggggknnnnnnnkdddddddkvvvvvvvk
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+koooyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyook
+kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaak
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+`],
+  ['#ffedaf', `
+.......kk........kk
+.........k......k
+..........k....k
+...........kkkk
+..kkkkkkkkkkkkkkkkkkkkkkk
+.kppppppppppppppppppppprrk
+kprrrrrrrrrrrrrrrrrrrrrrdk
+kprkkkkkkkkkkkkkkkkrrkkrrk
+kprklwwlllllllllllbokyykrk
+kprkwwlllkwlllllllborkkrrk
+kprkwllllkwwllllllborrrrrk
+kprklllllkwwwlllllborkkrrk
+kprklllllkwwwwllllbokyykrk
+kprklllllkwwwlllllborkkrrk
+kprklllllkwwllllllborrrrdk
+kprklllllkwlllllllbrknnkrk
+kprkbbbbbbbbbbbbbbbrknnkrk
+krrkkkkkkkkkkkkkkkkrrrrrdk
+.kddddddddddddddddddddddk
+..kkkkkkkkkkkkkkkkkkkkkk
+...knnk............knnk
+...kkkk............kkkk
+`],
+  ['#bceadf', `
+..kkkkkkkkkkkkkk
+.kwwwwwwwwwwwwwwk
+kwwwwwwwwwwwwwwwwk
+kwwwwwwwwwwwwwwwwk
+kwwwkkwwkkwwkkwwwk
+kwwwkkwwkkwwkkwwwk
+kwwwwwwwwwwwwwwwwk
+kwwwwwwwwwwwwwwwwk
+kwwwwwwwwkkkkkkkkkkkkkkk
+.ksssssskpppppppppppppppk
+..kkksskpppppppppppppppppk
+....kskkppppprrpppprrppppk
+....kk.kpppprrrrpprrrrpppk
+....k..kpppprrrrrrrrrrpppk
+.......kppppprrrrrrrrppppk
+.......kpppppprrrrrrpppppk
+.......kppppppprrrrppppppk
+.......kpppppppprrpppppppk
+........krrrrrrrrrrrrrrrk
+.........kkkkkkkkkkkrrkk
+....................krrk
+.....................kkk
+`],
+  ['#ffe1b6', `
+......kk........kk
+.....kwwk......kwwk
+....kwwwwk....kwwwwk
+....kwppwk....kwppwk
+....kwppwk....kwppwk
+....kwppwk....kwppwk
+....kwppwk....kwppwk
+....kwwwkkkkkkwwwwk
+...kwwwwwwwwwwwwwwwk
+..kwwwwwwwwwwwwwwwwwk
+.kwwwwwwwwwwwwwwwwwwwk
+.kwwwwkkwwwwwwkkwwwwwk
+kwwwwwkkwwwwwwkkwwwwwwk
+kwwwppwwwwrrwwwwppwwwwk
+kwwppppwwkwwkwwppppwwwk
+.kwwwwwwwwwwwwwwwwwwwk
+..ksssssssssssssssstkk
+...kkkkkkkkkkkkkkkkyyk
+.......kgmmmmggk.kyyyyk
+......kgmmmmmmggkkyyyyk
+.......kkkkkkkkkk.kkkk
+`],
+  ['#c3e3ff', `
+..........kkkkkk
+........kkrrrrrrkk
+.......krpprrrrrrdk
+......krpprrrrrrrrdk
+......krrrkkkkkrrrdk
+......krrkwwwwwkrrdk
+......krrkwwwwwkrrdk
+......krrkwwwwwkrrdk
+......krrrkkkkkrrrdk
+.......krrrrrrrrrdk
+........krrrrrrrdk
+...kkk...krrrrrdk..kkk
+..kmmkk...krrrdk..kkwwk
+.kmmmtkk...krdk..kkwyywk
+kmmmttwkkkkkkkkkkkwyywwmk
+kmmttwwwkwwwwwwwkwwwwwmmk
+kmttwwwmkwbbbbbwkwwwwmmmk
+ktwwwmmmkwllbbbwkwwmmmmmk
+kwwwmmmmkwwwllbwkwmmmmwwk
+kwmmmwwkkwwwwwwkkmmmwwwwk
+kkkwwkk..kkwwkk..kkwwkkkk
+...kk......kk......kk
+`],
+  ['#c7defe', `
+.........kkkkkk
+........kyyyyyyk
+...kkkkkkyywwyykkkkkk
+..kbbbbkyyyyyyyykbbbk
+..kbwwwkkkkkkkkkkwwbk
+..kbwwwwwwwwwwwwwwwbk
+..kbwwwwwwwwwwwwwwwbk
+..kbwwwggwwwwwwwwwwbk
+..kbwgggwwwkkkkkkwwbk
+..kbwwgwwwwwwwwwwwwbk
+..kbwwwwwwwwwwwwwwwbk
+..kbwwwggwwwwwwwwwwbk
+..kbwgggwwwkkkkkkwwbk
+..kbwwgwwwwwwwwwwwwbk
+..kbwwwwwwwwwwwwwwwbk
+..kbwkkkwwwwwwwwwwwbk
+..kbwkwkwwwkkkkkkwwbk
+..kbwkkkwwwwwwwwwwwbk
+..kbwwwwwwwwwwwwwwwbk
+..kbbbbbbbbbbbbbbbbbk
+...kkkkkkkkkkkkkkkkk
+`],
+  ['#ffcfcb', `
+...............kkkkkk
+..............kyyyyyyk
+.............kyttttyyyk
+............kyttykkyyyok
+............kyyykkkyyyok
+..kkkkkkkkkkkyyyykyyyyok
+.kwwwwwwwwwwkyyyykyyyyok
+kbbwwwwwwwwwkyyykkkyyyok
+kwbbwwwwwwwwwkyyyyyyyok
+kwwbbwwwwwwwwwkoooookk
+kwwwbbwwwwwwwwkkkkkkwk
+kwwwwbbwwwwwwbbwwwwwwk
+kwwwwwbbwwwwbbwwwwwwwk
+kwwwwwwbbwwbbwwwwwwwwk
+kwwwwwbbkbbkbbwwwwwwwk
+kwwwwbbwwkkwwbbwwwwwwk
+kwwwbbwwwwwwwwbbwwwwwk
+kwwbbwwwwwwwwwwbbwwwwk
+kwbbwwwwwwwwwwwwbbwwwk
+kbbwwwwwwwwwwwwwwbbwwk
+.kssssssssssssssssssk
+..kkkkkkkkkkkkkkkkkk
+`],
+  ['#ffe7a7', `
+...kkkk.........kkkk
+..krrrrkk.....kkrrrrk
+.krrrppprk...krppprrrk
+krrppkkkkkkkkkkkppprrrk
+krrkkbbbbbbbbbbbkkprrrk
+.kkkbbbwwwwwwwbbbkknnk
+..kbbwwwwwkwwwwwbbkk
+.kbbwwwwwwkwwwwwwbbk
+.kbwwwwwwwkwwwwwwwbk
+kbwwwwwwwwkwwwwwwwwbk
+kbwwwwwwwwkwwwwwwwwbk
+kbwkwwwwwkkkwwwwwkwbk
+kbwwwwwwwwkkkwwwwwwbk
+kbwwwwwwwwwwkkwwwwwbk
+.kbwwwwwwwwwwkkwwwbk
+.kbbwwwwwwwwwwwwwbbk
+..kbbwwwwwkwwwwwbbk
+...kbbbwwwwwwwbbbk
+....kkbbbbbbbbbkk
+....knkkkkkkkkknk
+...knnk.......knnk
+...kkk.........kkk
+`],
+  ['#ffe2c5', `
+..kk.......................kk
+..kyk...kkkkkkkkkkkkk.....kyk
+...kk..kwwwwwwwwwwwwwk....kk
+......kwwlllllllllllwwk
+kkk...kwkkkkkkkkkkkkkwk...kkk
+kyyk..kwwwwwwwwwwwwwslk..kyyk
+.kk...klwwwwwwwwwwwwslk...kk
+......klwbbbbbwwwbbbbbk
+.......kbwllllbbblllbk
+.......klwllllllllllbk
+.......klwllllllllllbk
+.......klllkklllkkllbk
+.......klllkklllkkllbk
+.......klpplllllllppbk
+........kllllkkklllbk
+........kllllllllllbk
+......kkkbbbbbbbbbbbkkk
+....kkpprkkkkkkkkkkkrppkk
+...kpwwppppppppppppppppprk
+...krkkkkkkkkkkkkkkkkkkkdk
+...krrrddddddkykdddddddddk
+....kkrrrrrrrkkkrrrrrddkk
+......kkkkkkkkkkkkkkkkk
+`],
+  ['#cbecc9', `
+...........kk
+..........kmgk
+....kkk...kmgk...kkk
+....kmmkkkgggkkkmmmk
+.....kggmmmmmmmmmggk
+.....kkkkggmmmggkkkk
+...kkrrrgggrgrgggrrrkk
+..krrrgggrrrgrrrgggrrrk
+.krrppprrrrrrrrrrrrrrrdk
+.krppprrrrrrrrrrrrrrrrdk
+krrpprrrrrrrrrrrrrrrrrrdk
+krrrrrrrrrrrrrrrrrrrrrrdk
+krrrrrrkkrrrrrrrkkrrrrrdk
+krrrrrrkkrrrrrrrkkrrrrrdk
+krrrrpprrrrkrrkrrrpprrrdk
+.krrpppprrrrkkrrrpppprdk
+.krrrrrrrrrrrrrrrrrrrrdk
+..krrrrrrrrrrrrrrrrrrdk
+...krrrrrrrrrrrrrrrddk
+....kkdddddddddddddkk
+......kkkkkkkkkkkkk
+`],
+  ['#bfe8f4', `
+.kkkkkkkkkkkkkkkkkkkkkkkkkk
+kwwwwwwwwwwwwwwwwwwwwwwwwssk
+kwkkkkkkkkkkkkkkkkkkkkkkkksk
+kwknnnnnnnnnnnnnnnnnnnnnnksk
+kwknnnnmmmmnnnnnnyyyynnnnksk
+kwknnnmmmmmmnnnnyyyyyynnnksk
+kwknnmmgmmgmmnnyyoyyoyynnksk
+kwknnmgtggtgmnnoytttttonnksk
+kwknngtkttktgnnotkttktonnksk
+kwknnngttttgnnnnottttonnnksk
+kwknnnnkkkknnnnnnkkkknnnnksk
+kwknnnnbwwbnnnnnnrwwrnnnnksk
+kwknnnbbbbbbnnnnrrrrrrnnnksk
+kwkooooooooooooooooooooooksk
+kwkaaaaaaaaaaaaaaaaaaaaaaksk
+kwkkkkkkkkkkkkkkkkkkkkkkkksk
+kwwwwwwwwwwwwwwwwwwwwwmmwssk
+.kssssssssssssssssssssssssk
+..kkkkkkkkkkkkkkkkkkkkkkkk
+..........knnnnnnk
+..........kssssssk
+.......kkkkkkkkkkkkkk
+......kwwwwwwwwwwwwwwk
+......kkkkkkkkkkkkkkkk
+`],
+  ['#c8efdf', `
+............kk.kk
+...........krrkrrk
+...........kprrrdk
+............krrdk
+.............kdk
+..............k
+.......kkkkkkkkkkkkkkk
+.....kkwwwwwwwwwwwwwwwkk
+....kwwwwwwwwwwwwwwwwwssk
+...kwwwkkkkkkkkkkkkkkkwwsk
+...kwwknnnnnnnnnnnnnnnkwsk
+..kkwwknnnmmnnnnnmmnnnkwskk
+.kbkwwknnmmmmnnnmmmmnnkwskbk
+.klkwwknmmnnmmnmmnnmmnkwsklk
+.kbkwwknnnnnnnnnnnnnnnkwskbk
+..kkwwknpppnntttnnpppnkwskk
+...kwwknnnnnnnnnnnnnnnkwsk
+....kswkkkkkkkkkkkkkkkwsk
+.....kkssssssssssssssskk
+.kk....kkkkkkkkkkkkkkk....kk
+kwwkk...kkwwwwwwwwwkk...kkwwk
+kswwwkkkwwwwwwwwwwwsskkkwwwsk
+.ksswwkswwwwrrwrrwwwskswwssk
+..kkkkkswwwwrrrrrwwwskkkkkk
+......kswwwwwrrrwwwwssk
+......kswwwwwwrwwwwwssk
+.......ksssssssssssssk
+........kkkkkkkkkkkkk
+`]
+];
+
+function drawSticker(index) {
+  const [background, grid] = stickers[index];
+  const rows = grid.trim().split('\n');
+  const width = Math.max(...rows.map(row => row.length));
+  const paths = {};
+  rows.forEach((row, y) => {
+    for (const match of row.matchAll(/([a-z])\1*/g)) {
+      const color = palette[match[1]];
+      paths[color] = (paths[color] || '') + `M${match.index} ${y}h${match[0].length}v1H${match.index}z`;
+    }
+  });
+  const pixels = Object.entries(paths).map(([color, path]) => `<path fill="${color}" d="${path}"/>`).join('');
+  return `<span class="cover" aria-hidden="true" style="--bg:${background}">
+    <svg viewBox="0 0 54 32">
+      <path fill="#fff" d="M6 6h1v2h2v1H7v2H6V9H4V8h2zM46 20h1v2h2v1h-2v2h-1v-2h-2v-1h2zM8 24h2v2H8zM40 3h1v1h-1z"/>
+      <path fill="#473256" d="M46 6h1v2h2v1h-2v2h-1V9h-2V8h2zM5 18h2v1H5zM41 27h1v1h-1z"/>
+      <g transform="translate(${Math.floor((54-width)/2)} ${Math.ceil((32-rows.length)/2)})">${pixels}</g>
+    </svg></span>`;
+}
