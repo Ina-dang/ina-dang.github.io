@@ -131,8 +131,8 @@ const projects = [
       '데이터': ['SQLAlchemy', 'Alembic', 'psycopg', 'PostgreSQL', 'Neon', 'SQLite (로컬)'],
       '배포·테스트': ['Docker', 'Docker Compose', 'Caddy', 'GitHub Actions', 'Vitest', 'Testing Library', 'pytest']
     },
-    screens: [['kk-start.png', '시작 화면'], ['kk-intro.png', '시장 둘러보기'], ['kk-home.png', '모의계좌']],
-    note: '앱의 둘러보기 모드에서 촬영한 예시 시세와 모의계좌입니다.'
+    screens: [['kk-market-home.png', '오늘의 주식시장'], ['kk-stock.png', '종목 상세와 캔들 차트'], ['kk-dashboard.png', '모의계좌']],
+    note: '깡총의 시안 둘러보기 모드에서 촬영했습니다. 시세와 계좌 금액은 모두 예시입니다.'
   },
   {
     name: '자취 동네찾기', tag: '1인 가구 · 지도', tile: 8, areas: ['웹·앱', 'AI·데이터'], status: '운영 중',
