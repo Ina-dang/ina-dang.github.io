@@ -120,6 +120,8 @@ small{color:var(--purple);font-weight:680;font-size:14px}
 .past-cases ul{list-style:disc;margin-top:9px}
 .past-cases .tools{padding:0 0 0 20px}
 .education{margin-top:56px;border-top:2px dashed #c8bfd1;padding-top:46px}
+.training-course{border-top:1px solid #dad4e2;padding-top:24px;word-break:keep-all;overflow-wrap:anywhere}
+.training-course h4{margin:0;font-size:inherit;font-weight:inherit}
 .records{align-items:baseline;word-break:keep-all}
 .records dl,.records dd{margin:0}
 .records dl>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 16px}
