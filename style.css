@@ -120,6 +120,17 @@ small{color:var(--purple);font-weight:680;font-size:14px}
 .past-cases ul{list-style:disc;margin-top:9px}
 .past-cases .tools{padding:0 0 0 20px}
 .education{margin-top:56px;border-top:2px dashed #c8bfd1;padding-top:46px}
+.records{align-items:baseline;word-break:keep-all}
+.records dl,.records dd{margin:0}
+.records dl>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 16px}
+.records dl>div+div{border-top:1px solid #dad4e2;margin-top:14px;padding-top:14px}
+.records dt{color:var(--ink);font-size:18px;font-weight:700}
+.records dd{font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:740px){
+  .records{gap:14px}
+  .records dt{font-size:17px}
+  .records dd{width:100%}
+}
 .course{padding:12px 0 0}
 .course:first-child{padding-top:0}
 .course+.course{border-top:1px solid #dad4e2}
