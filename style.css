@@ -22,6 +22,31 @@ a{text-decoration:none}
 .skip:focus{transform:none}
 .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wrap{width:min(84%,1160px);margin:auto}
+.scroll-meter{
+  --step:10px;--gap:2px;
+  position:fixed;top:50%;right:clamp(12px,2vw,40px);transform:translateY(-50%);z-index:2;
+  pointer-events:none;user-select:none;text-align:center;width:42px;
+  color:#492d64;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;
+}
+.scroll-meter svg{display:block;width:24px;height:21px;margin:auto;shape-rendering:crispEdges}
+.meter-track{
+  width:20px;margin:8px auto;padding:2px;background:var(--paper);
+  border:2px solid #492d64;box-shadow:2px 2px #492d6433;
+}
+.meter-cells{
+  height:calc(var(--steps) * var(--step) - var(--gap));
+  background:linear-gradient(to right,#b89aff 20%,#8650e6 20% 80%,var(--purple) 80%) top / 100% calc(var(--filled) * var(--step)) no-repeat,#e5dcf6;
+  mask:repeating-linear-gradient(#000 0 calc(var(--step) - var(--gap)),transparent 0 var(--step));
+}
+.scroll-meter span{display:block;background:var(--paper);border:1px solid #492d64;border-radius:6px}
+body:has(dialog[open]) .scroll-meter{display:none}
+@media(max-width:1100px),(max-height:400px){
+  .scroll-meter{--step:6px;--gap:1px;width:10px;right:clamp(3px,1vw,10px)}
+  .meter-track{width:100%;border-width:1px;padding:1px;margin:0;box-shadow:none}
+  .scroll-meter svg,.scroll-meter span{display:none}
+}
+@media(max-height:190px){.scroll-meter{--step:4px}}
+@media print{.scroll-meter{display:none}}
 header{background:var(--paper);border-bottom:2px solid var(--ink)}
 .bar,.brand,nav,.github,.section-head,.filters,.end,.end div,.end a,.email,h2,.links,.links a,.cta,.eyebrow,.stack{display:flex;align-items:center}
 .bar,.end,.section-head{justify-content:space-between}

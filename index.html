@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./style.css">
   <script src="./stickers.js" defer></script>
   <script src="./projects.js" defer></script>
+  <script src="./scroll-progress.js" defer></script>
 </head>
 <body id="home">
   <svg width="0" height="0" class="symbols" aria-hidden="true">
@@ -35,6 +36,11 @@
     </symbol>
   </svg>
   <a class="skip" href="#experience">경력으로 건너뛰기</a>
+  <div class="scroll-meter" role="progressbar" aria-label="페이지 스크롤 진행률" aria-valuenow="0" hidden>
+    <svg aria-hidden="true" viewBox="0 0 16 14"><use href="#heart"/></svg>
+    <div class="meter-track"><div class="meter-cells"></div></div>
+    <span>0%</span>
+  </div>
   <header>
     <div class="wrap bar">
       <a href="#home" class="brand"><img src="./assets/chick.svg" width="36" height="36" alt="">Ina-dang</a>
