@@ -65,11 +65,13 @@ nav a:hover,.end a:hover{color:var(--purple);text-decoration:underline wavy #b69
 .hero{isolation:isolate;position:relative;background:#e0ceff;border-bottom:2px solid var(--ink)}
 .sky{--sky-x:52%;position:absolute;inset:0;z-index:-1;overflow:hidden;background:url(assets/seoul.png?v=leaf-chick) var(--sky-x) bottom/cover no-repeat}
 .leaf-scene{display:none}
-@media(prefers-reduced-motion:no-preference){
-  @supports (width:1cqh){
-    .sky{container-type:size}
-    /* Match the 3:1 background's cover size and bottom alignment. */
-    .leaf-scene{display:block;position:absolute;bottom:0;left:var(--sky-x);transform:translateX(calc(-1 * var(--sky-x)));width:var(--sky-width,max(100%,300cqh));height:auto;pointer-events:none}
+@supports (width:1cqh){
+  .sky{container-type:size}
+  /* Match the 3:1 background's cover size and bottom alignment. */
+  .leaf-scene{display:block;position:absolute;bottom:0;left:var(--sky-x);transform:translateX(calc(-1 * var(--sky-x)));width:var(--sky-width,max(100%,300cqh));height:auto;pointer-events:none}
+  /* Move the blade halfway from its pivot (1048,490) to the crown (1063,501). */
+  .leaf-blade{translate:7.5px 5.5px}
+  @media(prefers-reduced-motion:no-preference){
     .leaf-stem{transform-origin:1063px 501px;animation:leaf-sway 5.6s ease-in-out infinite}
     .leaf-blade{transform-origin:1048px 490px;animation:leaf-sway 5.6s .22s ease-in-out infinite}
   }
