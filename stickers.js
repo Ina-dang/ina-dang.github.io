@@ -2,7 +2,8 @@
 const palette = {
   k:'#302439', w:'#fffcf1', s:'#b7acc9', n:'#43426c', b:'#6590ec', l:'#9bceff',
   p:'#ff9cae', r:'#f25169', d:'#c22e54', o:'#f79a4c', y:'#ffdc62', t:'#fff3a0',
-  m:'#67dba8', g:'#26857c', v:'#986be1', h:'#d2baff', a:'#906247'
+  m:'#67dba8', g:'#26857c', v:'#986be1', h:'#d2baff', a:'#906247',
+  f:'#9de76a', e:'#49ad63'
 };
 const stickers = [
   ['#bde6fb', `
@@ -31,17 +32,17 @@ knnnnnnnnnnnnnnnnnnnnnnnnnnnk
 .kkkkkkkkkkkkkkkkkkkkkkkkkkkk
 `],
   ['#ffd6df', `
-.........kkk.....kkk
-........kpppkk.kkpppk
-.......kpwwrrrkrprrrrk
-.......kwprrrrrrrrrrdk
-.......kprrrrrrrrrrdk
-........krrrrrrrrrdk
-.........krrrrrrrdk
-..........krrrrrdk
-...........krrrdk
-............krdk
-.............kk
+...............kkkkk
+.............kkfffek
+............kfffeek
+............kkeekk
+..........kkkkkkk
+.........kttyyyyyk
+........kyykyyykyyk
+.......kypykyoykypyk
+........kyyyyyyyyyk
+.........koooooook
+..........kkkkkkk
 ..kkkkkkkkkkkkkkkkkkkkkkkk
 .kwwwwwwwwwwwwwwwwwwwwwwwsk
 kwwsssssssssssssssssssssswsk
@@ -159,13 +160,13 @@ kwwwwwwwwwwwwwwwwk
 kwwwwwwwwkkkkkkkkkkkkkkk
 .ksssssskpppppppppppppppk
 ..kkksskpppppppppppppppppk
-....kskkppppprrpppprrppppk
-....kk.kpppprrrrpprrrrpppk
-....k..kpppprrrrrrrrrrpppk
-.......kppppprrrrrrrrppppk
-.......kpppppprrrrrrpppppk
-.......kppppppprrrrppppppk
-.......kpppppppprrpppppppk
+....kskkppppppppkkkkkkpppk
+....kk.kppppppkkffffekpppk
+....k..kpppppkffftfeekpppk
+.......kppppkffftfeekppppk
+.......kppppkefteekkpppppk
+.......kppppkgekkkpppppppk
+.......kpppkpppppppppppppk
 ........krrrrrrrrrrrrrrrk
 .........kkkkkkkkkkkrrkk
 ....................krrk
@@ -364,11 +365,11 @@ kwwwwwwwwwwwwwwwwwwwwwmmwssk
 ......kkkkkkkkkkkkkkkk
 `],
   ['#c8efdf', `
-............kk.kk
-...........krrkrrk
-...........kprrrdk
-............krrdk
-.............kdk
+...............kkkkk
+.............kkfffek
+............kfffeekk
+............kfeekk
+.............kkk
 ..............k
 .......kkkkkkkkkkkkkkk
 .....kkwwwwwwwwwwwwwwwkk
@@ -386,10 +387,10 @@ kwwwwwwwwwwwwwwwwwwwwwmmwssk
 .kk....kkkkkkkkkkkkkkk....kk
 kwwkk...kkwwwwwwwwwkk...kkwwk
 kswwwkkkwwwwwwwwwwwsskkkwwwsk
-.ksswwkswwwwrrwrrwwwskswwssk
-..kkkkkswwwwrrrrrwwwskkkkkk
-......kswwwwwrrrwwwwssk
-......kswwwwwwrwwwwwssk
+.ksswwkswwwwwyywwwwwskswwssk
+..kkkkkswwwwyyywwwwwskkkkkk
+......kswwwwwwyywwwwssk
+......kswwwwwyywwwwwssk
 .......ksssssssssssssk
 ........kkkkkkkkkkkkk
 `]

@@ -28,7 +28,7 @@ a{text-decoration:none}
   pointer-events:none;user-select:none;text-align:center;width:42px;
   color:#492d64;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;
 }
-.scroll-meter svg{display:block;width:24px;height:21px;margin:auto;shape-rendering:crispEdges}
+.scroll-meter img{display:block;margin:auto}
 .meter-track{
   width:20px;margin:8px auto;padding:2px;background:var(--paper);
   border:2px solid #492d64;box-shadow:2px 2px #492d6433;
@@ -43,7 +43,7 @@ body:has(dialog[open]) .scroll-meter{display:none}
 @media(max-width:1100px),(max-height:400px){
   .scroll-meter{--step:6px;--gap:1px;width:10px;right:clamp(3px,1vw,10px)}
   .meter-track{width:100%;border-width:1px;padding:1px;margin:0;box-shadow:none}
-  .scroll-meter svg,.scroll-meter span{display:none}
+  .scroll-meter img,.scroll-meter span{display:none}
 }
 @media(max-height:190px){.scroll-meter{--step:4px}}
 @media print{.scroll-meter{display:none}}
@@ -67,7 +67,6 @@ nav a:hover,.end a:hover{color:var(--purple);text-decoration:underline wavy #b69
 .hero .wrap{min-height:clamp(440px,35vw,620px);display:flex;align-items:center}
 .intro{padding:3.5% 0 6.5%;animation:enter .55s ease-out;isolation:isolate}
 .eyebrow{gap:9px;font-weight:800;font-size:clamp(12px,1vw,15px);letter-spacing:.13em;color:#4f3874}
-.eyebrow svg{width:21px;height:19px}
 h1{margin:16px 0;font-size:clamp(44px,4.25vw,72px);font-weight:840;line-height:1.18;letter-spacing:-.058em}
 em{position:relative;font-style:normal;color:#6334ad}
 em:after{content:"";position:absolute;left:-3%;right:-4%;height:.17em;bottom:-.01em;background:#fff19b;clip-path:polygon(2% 33%,100% 0,98% 79%,0 100%);z-index:-1}
