@@ -69,19 +69,16 @@ nav a:hover,.end a:hover{color:var(--purple);text-decoration:underline wavy #b69
   .sky{container-type:size}
   /* Match the 3:1 background's cover size and bottom alignment. */
   .leaf-scene{display:block;position:absolute;bottom:0;left:var(--sky-x);transform:translateX(calc(-1 * var(--sky-x)));width:var(--sky-width,max(100%,300cqh));height:auto;pointer-events:none}
-  /* Move the blade halfway from its pivot (1048,490) to the crown (1063,501). */
-  .leaf-blade{translate:7.5px 5.5px}
   @media(prefers-reduced-motion:no-preference){
-    .leaf-stem{transform-origin:1063px 501px;animation:leaf-sway 5.6s ease-in-out infinite}
-    .leaf-blade{transform-origin:1048px 490px;animation:leaf-sway 5.6s .22s ease-in-out infinite}
+    .leaf-stem{transform-origin:1063px 502px;animation:leaf-sway 5.6s ease-in-out infinite}
   }
 }
 @keyframes leaf-sway{
   0%,100%{transform:rotate(0deg)}
-  22%{transform:rotate(5deg)}
-  47%{transform:rotate(-3deg)}
-  68%{transform:rotate(3deg)}
-  87%{transform:rotate(-1.5deg)}
+  22%{transform:rotate(9deg)}
+  47%{transform:rotate(-5deg)}
+  68%{transform:rotate(5deg)}
+  87%{transform:rotate(-2.5deg)}
 }
 .hero .wrap{min-height:clamp(440px,35vw,620px);display:flex;align-items:center}
 .intro{padding:3.5% 0 6.5%;animation:enter .55s ease-out;isolation:isolate}
