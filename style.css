@@ -63,7 +63,7 @@ nav a:hover,.end a:hover{color:var(--purple);text-decoration:underline wavy #b69
 .github .icon:first-child{width:22px;height:22px}
 .github .icon:last-child{width:15px;height:15px}
 .hero{isolation:isolate;position:relative;background:#e0ceff;border-bottom:2px solid var(--ink)}
-.sky{position:absolute;inset:0;z-index:-1;background:url(assets/seoul.png) 52% bottom/cover no-repeat}
+.sky{position:absolute;inset:0;z-index:-1;background:url(assets/seoul.png?v=leaf) 52% bottom/cover no-repeat}
 .hero .wrap{min-height:clamp(440px,35vw,620px);display:flex;align-items:center}
 .intro{padding:3.5% 0 6.5%;animation:enter .55s ease-out;isolation:isolate}
 .eyebrow{gap:9px;font-weight:800;font-size:clamp(12px,1vw,15px);letter-spacing:.13em;color:#4f3874}
