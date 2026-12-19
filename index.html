@@ -52,7 +52,22 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="intro">
-      <div class="sky"></div>
+      <div class="sky" aria-hidden="true">
+        <svg class="leaf-scene" viewBox="0 0 2172 724">
+          <!-- Cover the printed leaf only while the animated one is visible. -->
+          <path fill="#deccfc" d="M990 450h70v42l4 5-3 4-8-4h-63z"/>
+          <g class="leaf-stem">
+            <path fill="#2b3726" d="M1044 486h9v3h5v4h4v4h3v6h-4v-4h-3v-3h-4v-3h-10z"/>
+            <path fill="#8bb733" d="M1048 489h4v2h5v3h-5v-2h-4z"/>
+            <g class="leaf-blade" shape-rendering="crispEdges">
+              <path fill="#203425" d="M995 456h10v3h8v-3h13v3h6v3h5v4h4v4h4v6h3v9h3v8h-13v2h-17v-2h-6v-4h-5v-5h-4v-7h-3v-9h-4v-4h-4z"/>
+              <path fill="#51a338" d="M999 459h4v3h12v-3h10v3h6v3h5v4h3v4h3v5h3v9h2v3h-10v2h-14v-2h-6v-4h-5v-5h-3v-6h-3v-9h-4v-4h-3z"/>
+              <path fill="#95c934" d="M1005 463h11v-3h8v3h7v3h4v4h4v5h3v6h2v5h-10v-3h-7v-3h-5v-3h-6v-4h-6v-4h-5z"/>
+              <path fill="#d2e84c" d="M1011 464h7v-2h5v2h7v3h4v4h4v7h-6v-3h-7v-4h-7v-3h-7z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
       <div class="wrap">
         <div class="intro">
           <div class="eyebrow"><img src="./assets/chick.svg" width="24" height="24" alt="">WEB &amp; APP DEVELOPER</div>

@@ -63,7 +63,24 @@ nav a:hover,.end a:hover{color:var(--purple);text-decoration:underline wavy #b69
 .github .icon:first-child{width:22px;height:22px}
 .github .icon:last-child{width:15px;height:15px}
 .hero{isolation:isolate;position:relative;background:#e0ceff;border-bottom:2px solid var(--ink)}
-.sky{position:absolute;inset:0;z-index:-1;background:url(assets/seoul.png?v=leaf-chick) 52% bottom/cover no-repeat}
+.sky{--sky-x:52%;position:absolute;inset:0;z-index:-1;overflow:hidden;background:url(assets/seoul.png?v=leaf-chick) var(--sky-x) bottom/cover no-repeat}
+.leaf-scene{display:none}
+@media(prefers-reduced-motion:no-preference){
+  @supports (width:1cqh){
+    .sky{container-type:size}
+    /* Match the 3:1 background's cover size and bottom alignment. */
+    .leaf-scene{display:block;position:absolute;bottom:0;left:var(--sky-x);transform:translateX(calc(-1 * var(--sky-x)));width:var(--sky-width,max(100%,300cqh));height:auto;pointer-events:none}
+    .leaf-stem{transform-origin:1063px 501px;animation:leaf-sway 5.6s ease-in-out infinite}
+    .leaf-blade{transform-origin:1048px 490px;animation:leaf-sway 5.6s .22s ease-in-out infinite}
+  }
+}
+@keyframes leaf-sway{
+  0%,100%{transform:rotate(0deg)}
+  22%{transform:rotate(5deg)}
+  47%{transform:rotate(-3deg)}
+  68%{transform:rotate(3deg)}
+  87%{transform:rotate(-1.5deg)}
+}
 .hero .wrap{min-height:clamp(440px,35vw,620px);display:flex;align-items:center}
 .intro{padding:3.5% 0 6.5%;animation:enter .55s ease-out;isolation:isolate}
 .eyebrow{gap:9px;font-weight:800;font-size:clamp(12px,1vw,15px);letter-spacing:.13em;color:#4f3874}
@@ -330,7 +347,7 @@ li::marker{color:var(--purple)}
 }
 @media(max-width:1100px){
   .wrap{width:89%}
-  .sky{background-position:46% bottom}
+  .sky{--sky-x:46%}
   .hero .wrap{min-height:410px}
   .intro{padding:25px 0 78px}
   .cta{margin-top:20px;padding:10px 18px}
@@ -338,7 +355,7 @@ li::marker{color:var(--purple)}
 }
 @media(max-width:900px){
   #portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sky{background-position:49% bottom;background-size:auto 84%;mask-image:linear-gradient(transparent 16%,black 26%)}
+  .sky{--sky-x:49%;--sky-width:252cqh;background-size:auto 84%;mask-image:linear-gradient(transparent 16%,black 26%)}
   .hero .wrap{min-height:380px}
   h1{font-size:40px}
   .intro p{font-size:14px}
@@ -354,7 +371,7 @@ li::marker{color:var(--purple)}
   nav{gap:14px;font-size:14px}
   .github{border:0;padding:0}
   .hero{background:#e0ceff}
-  .sky{height:58vw;top:auto;background-position:right bottom;background-size:auto 100%;mask-image:linear-gradient(transparent,#000 13%)}
+  .sky{--sky-x:100%;--sky-width:300cqh;height:58vw;top:auto;background-size:auto 100%;mask-image:linear-gradient(transparent,#000 13%)}
   .hero .wrap{padding-bottom:53vw;min-height:0}
   .intro{padding:40px 0 0}
   .intro p{font-size:clamp(14px,3.65vw,17px);text-wrap:balance}
